@@ -5,7 +5,7 @@ plugins {
   id("io.spring.dependency-management") version "1.1.7"
   kotlin("plugin.jpa") version "1.9.25"
   id("org.jlleitschuh.gradle.ktlint") version "11.4.0"
-  kotlin("kapt") version "1.8.22"
+  kotlin("kapt") version "1.9.25"
 }
 
 group = "com.fastcampus"
@@ -41,8 +41,10 @@ dependencies {
 }
 
 kotlin {
+  jvmToolchain(17)
   compilerOptions {
     freeCompilerArgs.addAll("-Xjsr305=strict")
+    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
   }
 }
 
